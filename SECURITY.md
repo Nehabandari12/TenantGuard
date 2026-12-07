@@ -54,22 +54,14 @@ What the demo still lacks:
 
 ## Dependencies
 
-`constraints.txt` pins every package to the version in the environment that produced the published
-results, resolved for all platforms. CI and the setup scripts install through it.
+`constraints.txt` pins every package, resolved for all platforms. CI and the setup scripts install
+through it. The published results were produced with the pins as of commit `0f1e789`. Since then, pins
+have changed only to fix security advisories; the history of `constraints.txt` lists each change.
 
 The dependency audit workflow checks those pins against the PyPI advisory database on every push and
-weekly. It ignores three advisories, all in `cryptography` 48.0.1:
-
-| Advisory | Issue |
-|---|---|
-| PYSEC-2026-3552 (CVE-2026-69247) | PKCS#7 EnvelopedData decryption timing oracle |
-| PYSEC-2026-3553 (CVE-2026-69249) | exponential X.509 path building |
-| PYSEC-2026-3554 (CVE-2026-69248) | wildcard names escape X.509 name constraints |
-
-Why they are ignored: all three are fixed in `cryptography` 49 and 50, but the only package that needs `cryptography`,
-`presidio-anonymizer` (the optional `pii` extra), requires `cryptography<49` in its latest release
-(2.2.364). TenantGuard uses Presidio only to redact text and never decrypts PKCS#7 or validates X.509
-certificates through `cryptography`. Remove the exceptions when a Presidio release allows 49 or later.
+weekly, with no exceptions. Until December 2026 it ignored three advisories in `cryptography` 48.0.1
+(PYSEC-2026-3552, PYSEC-2026-3553 and PYSEC-2026-3554), because `presidio-anonymizer` required
+`cryptography<49`. Presidio 2.2.366 allows `cryptography` 50, which fixes all three.
 
 To refresh the pins (for example monthly, or for an advisory):
 

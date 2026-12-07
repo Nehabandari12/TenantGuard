@@ -285,16 +285,17 @@ macOS/Linux. To reproduce the benchmark, see [docs/BENCHMARK.md](docs/BENCHMARK.
 
 ### Check the claims
 
-Run on 6 Oct 2026 from a fresh clone with the pinned dependencies:
+Run on 6 Oct 2026 from a fresh clone with the pinned dependencies, and again on 7 Dec 2026 after the
+pins were updated for security advisories:
 
 | Check | Command | Result |
 |---|---|---|
 | Unit tests | `python -m pytest -q` | 67 passed, 8 skipped (the database tests are opt-in) |
 | Database tests | `TG_DB_TESTS=1 python -m pytest -q` | 75 passed |
-| RLS audit (B3 state) | `python -m tenantguard.admin rls on`, then `python -m tenantguard.rls_audit` | 42 of 42 checks passed |
+| RLS audit (B3 state) | `python -m tenantguard.admin rls on`, then `python -m tenantguard.rls_audit` | every check passed (40 to 44 checks, depending on the rows in the database) |
 | Demo | `python -m attacks.demo` | B0 leaked in 4 of 4 checks, B3 held in 4 of 4 |
 | Mock benchmark | `python -m attacks.bench` (see [BENCHMARK.md](docs/BENCHMARK.md#reproducing)) | every published mock leak rate reproduced exactly (Prompt Guard 2 not re-run) |
-| Dependency audit | `pip-audit -r constraints.txt` | no known vulnerabilities apart from 3 documented exceptions ([SECURITY.md](SECURITY.md#dependencies)) |
+| Dependency audit | `pip-audit -r constraints.txt` | no known vulnerabilities (on 6 Oct, apart from 3 exceptions since fixed: [SECURITY.md](SECURITY.md#dependencies)) |
 
 CI runs the unit tests and the RLS audit on every push to main and every pull request; the dependency
 audit also runs weekly. New benchmark runs go to `runs/<model>/` and record the commit, package versions,

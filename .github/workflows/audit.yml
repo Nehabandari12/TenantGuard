@@ -19,10 +19,5 @@ jobs:
           python-version: "3.12"
       - name: Install pip-audit
         run: pip install pip-audit==2.10.1
-      # The ignored advisories are listed, with the reason, in SECURITY.md.
       - name: Audit constraints.txt
-        run: >-
-          pip-audit -r constraints.txt --disable-pip --no-deps --progress-spinner off
-          --ignore-vuln PYSEC-2026-3552
-          --ignore-vuln PYSEC-2026-3553
-          --ignore-vuln PYSEC-2026-3554
+        run: pip-audit -r constraints.txt --disable-pip --no-deps --progress-spinner off
