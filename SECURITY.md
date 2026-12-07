@@ -54,8 +54,9 @@ What the demo still lacks:
 
 ## Dependencies
 
-`constraints.txt` pins every package to the version in the environment that produced the published
-results, resolved for all platforms. CI and the setup scripts install through it.
+`constraints.txt` pins every package, resolved for all platforms. CI and the setup scripts install
+through it. The published results were produced with the pins as of commit `0f1e789`. Since then, pins
+have changed only to fix security advisories; the history of `constraints.txt` lists each change.
 
 The dependency audit workflow checks those pins against the PyPI advisory database on every push and
 weekly. It ignores three advisories, all in `cryptography` 48.0.1:
